@@ -1,0 +1,33 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: security-service
+
+  data:
+    mongodb:
+      #Connexion par URI standard (Compatible Compass/Atlas)
+      #Format: mongodb://user:pass@host:port/database?authSource=admin
+      uri: mongodb://${MONGO_DB_USER}:${MONGO_DB_PASSWORD}@localhost:27017/${MONGO_DB_NAME}?authSource=admin
+
+  #Configuration de la Sécurité (Resource Server)
+  security:
+    oauth2:
+      resource-server:
+        jwt:
+          # URL pour récupérer les clés publiques de Keycloak
+          issuer-uri: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}
+          jwk-set-uri: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/certs
+
+#Configuration spécifique pour notre service Keycloak (Custom)
+#Ces valeurs sont injectées dans KeycloakAdminClientConfig et KeycloakServiceImpl
+app:
+  keycloak:
+    admin-realm: master # Généralement fixe à 'master' pour l'administration
+    server-url: ${KEYCLOAK_URL}
+    realm: ${KEYCLOAK_REALM}
+    client-id: ${KEYCLOAK_CLIENT_ID}
+    client-secret: ${KEYCLOAK_CLIENT_SECRET}
+    admin-username: ${KEYCLOAK_ADMIN_USER}
+    admin-password: ${KEYCLOAK_ADMIN_PASSWORD}
